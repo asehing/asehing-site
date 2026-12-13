@@ -3,9 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs && node home-link.mjs dist && node images.mjs && node security.mjs"
+    "build": "node build.mjs && node home-link.mjs dist && node images.mjs && astro build --root home2 && node home2.mjs && node security.mjs",
+    "dev:home2": "cd home2 && astro dev"
   },
   "dependencies": {
+    "astro": "^7.4.2",
     "image-size": "1.1.1",
     "marked": "12.0.2",
     "sharp": "^0.33.5",
