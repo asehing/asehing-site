@@ -58,6 +58,7 @@ content:
       - { name: client, label: Client, type: string, description: "Nama klien (opsional)." }
       - { name: role, label: Role, type: string, description: "Peran Anda di project ini (opsional)." }
       - { name: in_progress, label: In progress, type: boolean, description: "Centang bila project belum selesai." }
+      - { name: has_case_study, label: Has case study, type: boolean, description: "Centang bila project ini punya halaman case study. Hanya kartu yang dicentang yang bisa diklik di galeri Home." }
 
   # ---------- Thought (blog / writing) ----------
   - name: thought

@@ -9,4 +9,5 @@ summary: "Ringkasan satu kalimat tentang project ini."
 client: "Nama klien"
 role: "Visual Designer"
 in_progress: true
+has_case_study: true
 ---
