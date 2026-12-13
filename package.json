@@ -8,7 +8,7 @@
   },
   "dependencies": {
     "astro": "^7.4.2",
-    "image-size": "1.1.1",
+    "image-size": "2.3.0",
     "marked": "12.0.2",
     "sharp": "^0.33.5",
     "yaml": "2.8.1"
