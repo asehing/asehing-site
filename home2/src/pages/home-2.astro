@@ -1,0 +1,114 @@
+---
+import '../styles/home2.css';
+import { social, home, works, sized, spring } from '../lib/content';
+
+const HOME = '/home-2'; // becomes '/' when Home 2 replaces the old Home
+const NETS = [['instagram', 'Instagram'], ['x', 'X'], ['dribbble', 'Dribbble'], ['behance', 'Behance'], ['linkedin', 'LinkedIn']].filter(([k]) => social[k]);
+const quick = spring(0.3, 0.3); // copy button / social icons: same spring as the old Home
+const SIZES = { landscape: 207, square: 157, portrait: 126 };
+
+// Copy from the Figma design (home - gallery / home - grid). Not in the CMS yet.
+const ABOUT = ["A mockup can look perfect and still fail once it's real.", "That gap is my job. AI made the draft cheap; taste didn't. I'm Ase, a visual designer in Yogyakarta — designing, building, and fixing until it works."];
+const SERVICE = ['Brand identities, campaigns, social media, and UI/UX —', 'one visual language, from logo to screens.', 'AI does the volume; I do the judgment.'];
+const GRID = [
+  { name: 'Arcania', imgs: ['arcania-1', 'arcania-2'] },
+  { name: 'Soma', imgs: ['soma-1', 'soma-2'] },
+  { name: 'SKN/DRP', imgs: ['skndrp-1', 'skndrp-2'] },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Ase Hing — Freelance Visual Designer | Brand Identity, Social Media, UI/UX</title>
+  <meta name="description" content="Selected work by Ase Hing, freelance visual designer: logo &amp; brand identity, social media design, and UI/UX." />
+</head>
+<body style={`--sp-quick:${quick.easing};--sp-quick-ms:${quick.ms}ms`}>
+<div class="page" id="page" data-view="gallery">
+
+  <header class="top">
+    <nav class="bar" aria-label="Main">
+      <a class="who" href={HOME}>
+        <span class="avatar"><img src="/_home2/avatar.webp" alt="" width="29" height="29" /></span>
+        <span class="name">Ase hing</span>
+      </a>
+      <div class="right">
+        <time class="clock" id="clock" datetime=""><span id="clock-t">10.41</span> <small id="clock-p">AM</small></time>
+        <span class="sep" aria-hidden="true"></span>
+        <div class="contact">
+          <a class="btn" href="/contact" aria-haspopup="true">Contact</a>
+          <div class="menu">
+            <a class="m-on" href={social.telegram || '#'} target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 512 512" width="10" height="10" aria-hidden="true"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm121.8 169.9l-40.7 191.8c-3 13.6-11.1 16.9-22.4 10.5l-62-45.7-29.9 28.8c-3.3 3.3-6.1 6.1-12.5 6.1l4.4-63.1 114.9-103.8c5-4.4-1.1-6.9-7.7-2.5l-142 89.4-61.2-19.1c-13.3-4.2-13.6-13.3 2.8-19.7l239.1-92.2c11.1-4 20.8 2.7 17.2 19.5z"/></svg>Telegram</a>
+            <span class="m-off" aria-disabled="true">
+              <svg viewBox="0 0 512 512" width="10" height="10" aria-hidden="true"><path fill="currentColor" d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64c0 247.4 200.6 448 448 448 18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg>Book a Call</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="about" aria-label="About">
+    <div class="blk"><p class="lbl">About me</p><p class="txt">{ABOUT.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p></div>
+    <div class="blk"><p class="lbl">Service</p><p class="txt">{SERVICE.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p></div>
+  </section>
+
+  <main class="work">
+    <div class="switch" role="tablist" aria-label="Work layout">
+      <button type="button" role="tab" data-view="grid" aria-selected="false">Grid</button>
+      <button type="button" role="tab" data-view="gallery" aria-selected="true">Gallery</button>
+    </div>
+
+    <div class="gal" id="gal">
+      <div class="canvas" id="canvas" aria-hidden="true"><div class="measure"></div><div class="scaler"></div></div>
+      <ul class="works" id="works" aria-label="Selected work">
+        {works.map((w, i) => {
+          const Tag = w.caseStudy ? 'a' : 'div';
+          return (
+            <li class={`card ${w.format}`}>
+              <Tag class="card-in" href={w.caseStudy ? `/work/${w.slug}` : undefined} draggable="false">
+                <span class="frame">
+                  <img src={sized(w.image, 512)} srcset={`${sized(w.image, 512)} 512w, ${sized(w.image, 1024)} 1024w`}
+                    sizes={`${SIZES[w.format]}px`} alt="" width="512" decoding="async" loading={i < 6 ? undefined : 'lazy'} draggable="false" />
+                </span>
+                <span class="cap"><b>{w.title}</b></span>
+              </Tag>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+
+    <div class="grid" id="grid" hidden>
+      {GRID.map((p) => (
+        <div class="g-row">
+          {p.imgs.map((img, i) => (
+            <figure class="g-col">
+              <figcaption><span>{i === 0 ? p.name : ''}</span><span>{i + 1}</span></figcaption>
+              <div class="shot"><span class="in"><img src={`/_home2/grid/${img}.webp`} alt={`${p.name} — ${i + 1}`} width="375" height="394" loading="lazy" decoding="async" /></span></div>
+            </figure>
+          ))}
+        </div>
+      ))}
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="ln">{home.footer_cta}
+      <a class="mail" href={`mailto:${home.email}`}>{home.email}</a>
+      <button class="copy" id="copy" type="button" data-email={home.email} aria-label="Copy email address">
+        <img class="i-copy" src="/_home2/copy.svg" alt="" width="9" height="10" />
+        <svg class="i-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#71717b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <span class="tip" id="tip" role="status"></span>
+      </button>
+    </div>
+    <div class="ln">Follow me on
+      <span class="socials">{NETS.map(([k, n]) => <a class="soc" href={social[k]} target="_blank" rel="noopener noreferrer" aria-label={n}><img src={`/_home2/${k}.svg`} alt="" /></a>)}</span>
+    </div>
+  </footer>
+</div>
+<script>import '../scripts/home2';</script>
+</body>
+</html>
